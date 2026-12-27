@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f2f1eb" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <title>Éole — Atelier du vent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Éole accueil"><span class="brand-mark"><i></i><i></i><i></i></span><span>éole<span class="brand-dot">.</span></span></a>
+      <div class="top-context"><span class="crumb-muted">LABORATOIRE</span><span class="slash">/</span><span>SIMULATEUR DE VENT</span></div>
+      <div class="top-actions"><span class="save-state"><i></i> Expérience enregistrée</span><button class="icon-button" id="help-button" aria-label="Aide" title="Aide">?</button><div class="avatar">A</div></div>
+    </header>
+
+    <main class="workspace">
+      <aside class="control-panel">
+        <div class="panel-heading"><div class="eyebrow">ESPACE DE CRÉATION <span>01 — 03</span></div><h1>L’étoffe<br />dans le vent<span class="title-period">.</span></h1><p>Explorez le mouvement et la lumière de trois ponchos aériens.</p></div>
+        <div class="section-rule"></div>
+        <section class="control-section">
+          <div class="section-title"><span>01</span><h2>Conditions du vent</h2></div>
+          <div class="wind-readout"><div><strong id="speed-readout">34</strong><span>km/h</span></div><span class="wind-state"><i class="pulse"></i><span id="wind-label">Brise modérée</span></span></div>
+          <label class="range-label" for="wind-range"><span>Intensité</span><span class="range-hint">0 — 80 km/h</span></label>
+          <input id="wind-range" class="range-input" type="range" min="0" max="80" value="34" />
+          <div class="range-ticks"><span>Calme</span><span>Rafales</span></div>
+          <div class="direction-row"><span>Direction</span><div class="direction-control" role="group" aria-label="Direction du vent"><button data-direction="-1" aria-label="Tourner le vent à gauche">↶</button><span id="direction-name">OUEST</span><button data-direction="1" aria-label="Tourner le vent à droite">↷</button></div></div>
+        </section>
+        <div class="section-rule"></div>
+        <section class="control-section material-section">
+          <div class="section-title"><span>02</span><h2>Matière & silhouette</h2></div>
+          <p class="section-note">Chaque pièce possède sa propre matière et son motif imprimé.</p>
+          <div class="swatch-list" id="swatch-list"></div>
+        </section>
+        <div class="panel-bottom"><div class="simulation-status"><span class="status-icon">✳</span><div><b>Simulation soft-body</b><small>Maillage dynamique · 864 points</small></div><span class="status-on">ON</span></div><button id="reset-button" class="reset-button"><span>↺</span> Réinitialiser la scène</button></div>
+      </aside>
+
+      <section class="stage" aria-label="Scène 3D interactive">
+        <div id="scene-mount"></div>
+        <div class="stage-vignette"></div>
+        <div class="stage-top"><div class="scene-chip"><span class="live-dot"></span> STUDIO 3D <span class="chip-divider">·</span> APERÇU EN TEMPS RÉEL</div><button id="play-button" class="play-button"><span class="play-icon">Ⅱ</span><span id="play-label">En pause</span></button></div>
+        <div class="wind-overlay"><div class="wind-direction-icon">↗</div><div><span>FLUX D’AIR</span><strong id="stage-wind">34 <small>km/h</small></strong></div><div class="wind-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="scene-caption"><span class="caption-index">A—03</span><div><b id="caption-title">Aura / voile irisé</b><span id="caption-description">Polyuréthane translucide · imprimé lignes d’eau</span></div></div>
+        <div class="view-hint"><span>⌖</span> FAITES GLISSER POUR ORBITER</div>
+        <div class="model-picker" id="model-picker" aria-label="Choisir un modèle"></div>
+        <div class="stage-coordinates"><span>LAT 48°51′24″ N</span><span>·</span><span>ALT 12 M</span></div>
+      </section>
+    </main>
+    <footer class="footer"><span>ÉOLE <i>—</i> ATELIER DE MATIÈRE VIVANTE</span><span>UN LABORATOIRE POUR LES FORMES EN MOUVEMENT</span><span class="footer-version">V 1.4.2</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
